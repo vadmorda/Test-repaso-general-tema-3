@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Test Final - Tema 3 completo</title>
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+            "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 0% 0%, #38bdf8 0, transparent 45%),
+                    radial-gradient(circle at 100% 100%, #a855f7 0, transparent 45%),
+                    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 40%),
+                    #020617;
+        color: #0f172a;
+    }
+
+    .shell {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .card {
+        position: relative;
+        background: rgba(15, 23, 42, 0.82);
+        border-radius: 24px;
+        padding: 24px 26px 22px;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        backdrop-filter: blur(18px);
+        color: #e5e7eb;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .card-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        margin: 0 0 3px;
+        text-align: center;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #f9fafb;
+    }
+
+    .tagline {
+        text-align:center;
+        font-size:0.9rem;
+        color:#9ca3af;
+        margin-bottom:16px;
+    }
+
+    .pill-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:8px;
+        margin-bottom:14px;
+        font-size:0.8rem;
+        color:#9ca3af;
+    }
+    .pill {
+        padding:5px 11px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.6);
+        background:rgba(15,23,42,0.8);
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+    }
+    .pill span.dot {
+        display:inline-block;
+        width:7px;
+        height:7px;
+        border-radius:50%;
+        background:#22c55e;
+    }
+
+    .progress-wrap { margin-bottom:10px; }
+    .progress-bar-bg {
+        width:100%;
+        height:9px;
+        border-radius:999px;
+        background:rgba(15,23,42,0.9);
+        border:1px solid rgba(55,65,81,0.9);
+        overflow:hidden;
+    }
+    .progress-bar-fill {
+        height:100%;
+        width:0%;
+        border-radius:999px;
+        background:linear-gradient(90deg,#22c55e,#38bdf8,#a855f7);
+        box-shadow:0 0 8px rgba(56,189,248,0.8);
+        transition:width 0.28s ease;
+    }
+    .progress-label {
+        margin-top:4px;
+        font-size:0.78rem;
+        text-align:right;
+        color:#9ca3af;
+    }
+
+    .question-block { margin-top:12px; }
+
+    .question-text { 
+        margin-bottom:12px;
+        font-size:1.02rem;
+        font-weight:600;
+        color:#e5e7eb;
+    }
+
+    .options { margin-top:10px; }
+
+    .option {
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.5);
+        padding:9px 11px 8px;
+        margin-bottom:8px;
+        display:flex;
+        align-items:flex-start;
+        gap:8px;
+        cursor:pointer;
+        background:radial-gradient(circle at 0 0,rgba(148,163,184,0.18),transparent 60%);
+        transition:border-color 0.15s ease,transform 0.05s ease,background 0.15s ease;
+    }
+    .option:hover {
+        border-color:#38bdf8;
+        transform:translateY(-1px);
+        background:radial-gradient(circle at 0 0,rgba(56,189,248,0.22),transparent 65%);
+    }
+    .option input {
+        margin-top:4px;
+        accent-color:#38bdf8;
+        cursor:pointer;
+    }
+    .option-text { font-size:0.95rem; color:#e5e7eb; }
+
+    .short-answer {
+        width:100%;
+        margin-top:8px;
+        padding:10px 12px;
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:rgba(15,23,42,0.8);
+        color:#e5e7eb;
+        font-size:0.97rem;
+        outline:none;
+        transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease;
+    }
+    .short-answer::placeholder { color:#6b7280; }
+    .short-answer:focus {
+        border-color:#38bdf8;
+        box-shadow:0 0 0 1px rgba(56,189,248,0.55);
+        background:rgba(15,23,42,0.95);
+    }
+
+    .nav-row {
+        margin-top:18px;
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    .btn {
+        border-radius:999px;
+        border:none;
+        padding:9px 18px;
+        font-size:0.92rem;
+        font-weight:500;
+        cursor:pointer;
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        transition:transform 0.07s ease,box-shadow 0.2s ease,background 0.15s ease,color 0.15s ease;
+        white-space:nowrap;
+    }
+
+    .btn-primary {
+        background:linear-gradient(135deg,#38bdf8,#6366f1);
+        color:#0f172a;
+        box-shadow:0 14px 30px rgba(56,189,248,0.45);
+    }
+    .btn-primary:hover {
+        transform:translateY(-1px);
+        box-shadow:0 18px 40px rgba(56,189,248,0.6);
+        background:linear-gradient(135deg,#22c55e,#6366f1);
+    }
+
+    .btn-ghost {
+        background:transparent;
+        color:#e5e7eb;
+        border:1px solid rgba(148,163,184,0.7);
+    }
+    .btn-ghost:hover {
+        background:rgba(15,23,42,0.85);
+        transform:translateY(-1px);
+    }
+
+    .btn:disabled {
+        opacity:0.4;
+        cursor:default;
+        transform:none;
+        box-shadow:none;
+    }
+
+    .hint {
+        margin-top:6px;
+        font-size:0.78rem;
+        color:#9ca3af;
+    }
+
+    .hidden { display:none; }
+
+    #result-card h2 { font-size:1.3rem; }
+
+    .summary {
+        margin-top:10px;
+        font-size:0.96rem;
+        color:#e5e7eb;
+    }
+    .summary strong { color:#a5b4fc; }
+
+    .list-fails {
+        margin-top:12px;
+        max-height:220px;
+        overflow-y:auto;
+        padding-right:6px;
+        font-size:0.9rem;
+        color:#e5e7eb;
+    }
+    .list-fails li {
+        margin-bottom:8px;
+        padding-bottom:6px;
+        border-bottom:1px dashed rgba(148,163,184,0.45);
+    }
+
+    .retry-row {
+        margin-top:16px;
+        text-align:center;
+    }
+
+    @media (max-width:640px){
+        .card{padding:18px 16px 16px;border-radius:18px;}
+        h1{font-size:1.2rem;}
+        .nav-row{flex-direction:column-reverse;}
+        .btn{width:100%;justify-content:center;}
+        .progress-label{text-align:left;}
+    }
+</style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- TARJETA DEL TEST -->
+    <div id="test-card" class="card">
+        <div class="card-inner">
+            <h1>Test final · Tema 3 completo</h1>
+            <div class="tagline">Geografía e Historia · 2.º ESO · Apartados 1–8</div>
+
+            <div class="pill-row">
+                <div class="pill">
+                    <span class="dot"></span>
+                    <span>Repaso global</span>
+                </div>
+                <div class="pill">
+                    <span>Modo práctica</span>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <div id="progress-label" class="progress-label"></div>
+            </div>
+
+            <div id="question-container" class="question-block"></div>
+        </div>
+    </div>
+
+    <!-- TARJETA DE RESULTADOS -->
+    <div id="result-card" class="card hidden">
+        <div class="card-inner" id="result-content"></div>
+    </div>
+</div>
+
+<script>
+// -------------------------------------------------
+// TODAS LAS PREGUNTAS DE LOS TESTS 1–8 (SOLO ESPAÑOL)
+// -------------------------------------------------
+const preguntas = [
+    // ====== TEST 1 – Renacimiento del comercio (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Entre qué siglos se produjo el renacimiento del comercio en Europa?",
+        opciones: [
+            "Entre los siglos XI y XIII",
+            "Entre los siglos VIII y IX",
+            "Entre los siglos XV y XVI"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué factor favoreció el crecimiento del comercio?",
+        opciones: [
+            "La caída de la producción agrícola",
+            "La aparición de excedentes agrícolas y el aumento de la población",
+            "La prohibición de vender productos en los mercados"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué eran las ferias medievales?",
+        opciones: [
+            "Reuniones periódicas donde se intercambiaban productos de muchas regiones",
+            "Fiestas religiosas sin comercio",
+            "Lugares de entrenamiento militar"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué zona dominaban las ciudades italianas como Venecia y Génova?",
+        opciones: [
+            "El comercio del mar Mediterráneo",
+            "El comercio del océano Atlántico",
+            "El comercio del océano Índico"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué era la Liga Hanseática?",
+        opciones: [
+            "Una orden religiosa",
+            "Una asociación de ciudades del norte de Europa para controlar el comercio",
+            "Un ejército de mercenarios"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué producto NO era típico del comercio de lujo en la Edad Media?",
+        opciones: [
+            "Especias y sedas",
+            "Trigo y centeno",
+            "Piedras preciosas"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué instrumento facilitó los pagos sin llevar grandes cantidades de dinero?",
+        opciones: [
+            "La letra de cambio",
+            "El molino de agua",
+            "El pergamino"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo se llamaba la nueva clase social urbana enriquecida con el comercio?",
+        opciones: [
+            "La nobleza feudal",
+            "La burguesía",
+            "El campesinado"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué actividad realizaban los mercaderes mayoristas?",
+        opciones: [
+            "Vendían sus productos solo en una pequeña tienda de barrio",
+            "Compraban y vendían grandes cantidades de productos entre distintas regiones",
+            "Trabajaban como campesinos en los campos"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué consecuencia tuvo el crecimiento del comercio en las ciudades?",
+        opciones: [
+            "La desaparición de las ciudades medievales",
+            "El crecimiento de la población urbana y la riqueza",
+            "La prohibición de las ferias y mercados"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de las grandes reuniones periódicas de comerciantes.",
+        respuesta: "ferias"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la asociación de ciudades del norte de Europa para defender sus intereses comerciales.",
+        respuesta: "Liga Hanseática"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del documento que permitía pagar sin llevar dinero en metálico.",
+        respuesta: "letra de cambio"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la clase social urbana enriquecida con el comercio.",
+        respuesta: "burguesía"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de una ciudad italiana destacada en el comercio mediterráneo.",
+        respuesta: "Venecia"
+    },
+
+    // ====== TEST 2 – El desarrollo de la artesanía (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Qué era un gremio?",
+        opciones: [
+            "Un mercado de productos artesanos",
+            "Una asociación de personas del mismo oficio",
+            "Un grupo de campesinos sin tierras"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Desde qué siglo creció la demanda de productos artesanos?",
+        opciones: [
+            "Desde el siglo X",
+            "Desde el siglo XIII",
+            "Desde el siglo XV"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Dónde solían estar los talleres de un mismo gremio?",
+        opciones: [
+            "En barrios separados por riqueza",
+            "En el campo, lejos de la ciudad",
+            "En la misma calle, con el nombre del oficio"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "¿Quién era el dueño del taller, de las herramientas y de las materias primas?",
+        opciones: [
+            "El maestro",
+            "El oficial",
+            "El aprendiz"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo se describe mejor al aprendiz?",
+        opciones: [
+            "Un maestro muy rico",
+            "Un trabajador experto con salario",
+            "Un joven que aprendía sin salario y vivía en casa del maestro"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué controlaba el gremio con las reglas del oficio?",
+        opciones: [
+            "La calidad del producto y el precio de venta",
+            "La religión de los artesanos",
+            "El clima y las cosechas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿A quién ayudaba el sistema de asistencia del gremio?",
+        opciones: [
+            "Solo a los maestros ricos",
+            "A enfermos, huérfanos y viudas",
+            "Solo a los campesinos pobres"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuántas categorías tenía la carrera en los oficios artesanos?",
+        opciones: [
+            "Tres: maestro, oficial y aprendiz",
+            "Dos: maestro y aprendiz",
+            "Cuatro: señor, maestro, oficial, aprendiz"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué se exigió para llegar a maestro a finales del siglo XIII?",
+        opciones: [
+            "Un pago muy alto al gremio",
+            "Haber trabajado solo en el campo",
+            "Realizar una obra maestra muy difícil"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué afirmación sobre las mujeres en los gremios es correcta?",
+        opciones: [
+            "Eran siempre maestras y jefas de gremio",
+            "Raramente eran admitidas, pero trabajaban en talleres",
+            "No podían trabajar nunca en oficios artesanos"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo se elaboraban los productos artesanos según el texto?",
+        opciones: [
+            "A mano, con pocas herramientas y en pequeños talleres",
+            "En grandes fábricas con máquinas",
+            "Solo en los campos y aldeas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la asociación de personas del mismo oficio.",
+        respuesta: "gremio"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llama el dueño del taller?",
+        respuesta: "maestro"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llama el trabajador experto con salario?",
+        respuesta: "oficial"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llama el joven que aprende el oficio?",
+        respuesta: "aprendiz"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llamaba la obra difícil para llegar a maestro?",
+        respuesta: "obra maestra"
+    },
+
+    // ====== TEST 3 – La vida urbana en la Edad Media (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Entre qué siglos se produjo el renacimiento urbano en Europa?",
+        opciones: [
+            "Entre los siglos IX y X",
+            "Entre los siglos XI y XIII",
+            "Entre los siglos XIV y XV"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál fue una causa del crecimiento de las ciudades?",
+        opciones: [
+            "Las nuevas técnicas agrícolas necesitaban menos mano de obra",
+            "Las ciudades prohibieron el comercio",
+            "Se destruyeron los caminos"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué ocurría con los siervos que vivían más de un año en una ciudad?",
+        opciones: [
+            "Seguían siendo siervos",
+            "Pasaban a ser libres",
+            "Se convertían en nobles"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Las ciudades medievales se convirtieron en centros...",
+        opciones: [
+            "Religiosos, políticos y económicos",
+            "Solo militares",
+            "Solo agrícolas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué era el fuero de una ciudad?",
+        opciones: [
+            "Un tipo de impuesto urbano",
+            "Un documento con derechos y privilegios concedido por el rey",
+            "Una muralla defensiva"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo se llamaba el órgano de gobierno de la ciudad?",
+        opciones: [
+            "Ayuntamiento o concejo",
+            "Parlamento europeo",
+            "Corte feudal"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Quiénes formaban la élite urbana?",
+        opciones: [
+            "Campesinos sin tierras",
+            "Familias ricas de mercaderes, artesanos importantes y alto clero",
+            "Solo estudiantes y escribanos"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué órdenes mendicantes surgieron en las ciudades?",
+        opciones: [
+            "Franciscana y dominica",
+            "Benedictina y cisterciense",
+            "Templaria y hospitalaria"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo se llamaban los barrios donde vivían judíos y musulmanes?",
+        opciones: [
+            "Juderías y morerías",
+            "Castillos y aldeas",
+            "Campos y huertas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál era el centro de la vida urbana?",
+        opciones: [
+            "La plaza del mercado",
+            "Las murallas exteriores",
+            "Los cementerios"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llamaban los habitantes de las ciudades?",
+        respuesta: "burgueses"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del documento con los derechos de la ciudad.",
+        respuesta: "fuero"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del órgano de gobierno urbano (una palabra).",
+        respuesta: "ayuntamiento"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de una orden mendicante mencionada en el tema.",
+        respuesta: "franciscanos"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llamaban los barrios donde vivían los judíos?",
+        respuesta: "juderías"
+    },
+
+    // ====== TEST 4 – Transformación cultural en las ciudades (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Entre qué siglos los monasterios perdieron el monopolio cultural?",
+        opciones: [
+            "Entre los siglos XI y XIII",
+            "Entre los siglos XIV y XV",
+            "Entre los siglos VIII y IX"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Por qué los monarcas necesitaban personas formadas?",
+        opciones: [
+            "Para gobernar y administrar sus reinos",
+            "Para trabajar solo en el campo",
+            "Para construir murallas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué tipo de escuelas dependían del obispo?",
+        opciones: [
+            "Escuelas municipales",
+            "Escuelas catedralicias o capitulares",
+            "Escuelas militares"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo se denomina la asociación de maestros y estudiantes que dio origen a las universidades?",
+        opciones: [
+            "Un gremio",
+            "Una universidad",
+            "Una parroquia"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Quién dirigía la universidad medieval?",
+        opciones: [
+            "El alcalde",
+            "El rector",
+            "El señor feudal"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál de estas era una de las facultades universitarias?",
+        opciones: [
+            "Artes Liberales",
+            "Ingeniería industrial",
+            "Turismo"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿En qué consistía la «lectio» en las clases universitarias?",
+        opciones: [
+            "En un debate entre estudiantes",
+            "En la lectura y explicación del texto por el maestro",
+            "En un examen oral final"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué título permitía convertirse en maestro universitario?",
+        opciones: [
+            "Bachiller",
+            "Licenciado",
+            "Doctor"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué filósofo medieval intentó conciliar fe y razón?",
+        opciones: [
+            "Tomás de Aquino",
+            "Julio César",
+            "Carlomagno"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Quiénes entretenían al pueblo con música, relatos y acrobacias?",
+        opciones: [
+            "Los juglares",
+            "Los reyes",
+            "Los campesinos"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la institución que nació como gremio de maestros y estudiantes.",
+        respuesta: "universidad"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llama la facultad básica donde se estudiaban gramática, lógica y aritmética?",
+        respuesta: "Artes Liberales"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del grado universitario más alto.",
+        respuesta: "doctor"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del filósofo que intentó conciliar fe y razón.",
+        respuesta: "Tomás de Aquino"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de los artistas ambulantes que contaban historias y cantaban.",
+        respuesta: "juglares"
+    },
+
+    // ====== TEST 5 – El fortalecimiento del poder real (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Desde qué siglo los monarcas empezaron a reforzar su poder frente a la nobleza feudal?",
+        opciones: [
+            "Desde el siglo X",
+            "Desde el siglo XII",
+            "Desde el siglo XV"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué grupo social apoyó a los reyes a cambio de fueros y privilegios?",
+        opciones: [
+            "La burguesía urbana",
+            "Los siervos del campo",
+            "Los esclavos"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Para qué usaban los monarcas los nuevos impuestos?",
+        opciones: [
+            "Para crear ejércitos propios",
+            "Solo para construir catedrales",
+            "Para regalar tierras a todos los nobles"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué papel tuvieron los juristas formados en las universidades?",
+        opciones: [
+            "Defendían el derecho romano favorable al poder real",
+            "Se oponían a cualquier ley escrita",
+            "Solo escribían libros religiosos"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué eran las Cortes o Parlamentos medievales?",
+        opciones: [
+            "Asambleas convocadas por el rey para pedir impuestos y apoyo",
+            "Los mercados de las ciudades",
+            "Órganos que elegían al papa"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Quiénes participaban en las Cortes medievales?",
+        opciones: [
+            "El rey, la nobleza, el clero y representantes de las ciudades",
+            "Solo campesinos y artesanos",
+            "Solo el rey y los campesinos"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué monarquías se consolidaron como grandes reinos en esta época?",
+        opciones: [
+            "Francia, Inglaterra, Portugal, Castilla y Aragón",
+            "China, India y Japón",
+            "Solo Castilla y León"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué fue la Guerra de los Cien Años?",
+        opciones: [
+            "Una guerra entre Francia e Inglaterra por la sucesión al trono",
+            "Una guerra entre Castilla y Aragón",
+            "Un conflicto entre ciudades italianas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Quién destacó en la Guerra de los Cien Años?",
+        opciones: [
+            "Juana de Arco",
+            "Cristóbal Colón",
+            "Carlos V"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué fue el Cisma de Occidente?",
+        opciones: [
+            "Un conflicto religioso con hasta tres papas al mismo tiempo",
+            "La división definitiva del Imperio romano",
+            "Una guerra entre Francia y Castilla"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la asamblea medieval que aprobaba nuevos impuestos.",
+        respuesta: "Cortes"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la larga guerra entre Francia e Inglaterra.",
+        respuesta: "Guerra de los Cien Años"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la joven francesa que destacó en la Guerra de los Cien Años.",
+        respuesta: "Juana de Arco"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del conflicto religioso con varios papas a la vez.",
+        respuesta: "Cisma de Occidente"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de uno de los grandes reinos: Francia, Inglaterra, Portugal, Castilla o Aragón (uno).",
+        respuesta: "Francia"
+    },
+
+    // ====== TEST 6 – La crisis del siglo XIV (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Cuándo comenzó a estancarse la producción agrícola en Europa?",
+        opciones: [
+            "A finales del siglo XIII",
+            "A principios del siglo XI",
+            "A finales del siglo XV"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál fue una causa del agotamiento de las tierras de cultivo?",
+        opciones: [
+            "El abandono total del campo",
+            "La explotación intensiva para alimentar a una población en aumento",
+            "Las heladas permanentes"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué fenómeno climático agravó la crisis agrícola en la primera mitad del siglo XIV?",
+        opciones: [
+            "Sequías extremas",
+            "Fuertes lluvias e inundaciones",
+            "Erupciones volcánicas constantes"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál fue una consecuencia de la crisis agrícola?",
+        opciones: [
+            "Bajada general de precios",
+            "Crisis de abastecimiento y hambre",
+            "Aumento de las exportaciones"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué guerra del siglo XIV agravó aún más la situación en Europa?",
+        opciones: [
+            "La Guerra de los Cien Años",
+            "La Guerra de las Dos Rosas",
+            "Las cruzadas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué provocó el aumento de impuestos durante la crisis?",
+        opciones: [
+            "La caída de los precios",
+            "La necesidad de financiar guerras y compensar las pérdidas agrícolas",
+            "La construcción de nuevas catedrales"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué revueltas campesinas se produjeron en Francia durante esta crisis?",
+        opciones: [
+            "Las guerras irmandiñas",
+            "Las jacqueries",
+            "El levantamiento comunero"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Entre qué años se extendió la peste negra por Europa?",
+        opciones: [
+            "Entre 1200 y 1205",
+            "Entre 1347 y 1352",
+            "Entre 1400 y 1450"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál NO fue una causa de la rápida expansión de la peste en las ciudades?",
+        opciones: [
+            "La gran concentración de población",
+            "Las malas condiciones higiénicas",
+            "El uso de vacunas modernas"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué grupo fue injustamente perseguido y acusado de provocar la peste?",
+        opciones: [
+            "Los campesinos",
+            "Las comunidades judías",
+            "Los mercaderes italianos"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la gran epidemia que azotó Europa en el siglo XIV.",
+        respuesta: "peste negra"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la larga guerra que agravó la crisis (Francia e Inglaterra).",
+        respuesta: "Guerra de los Cien Años"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de una revuelta campesina en Francia.",
+        respuesta: "jacqueries"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de las revueltas campesinas en Galicia.",
+        respuesta: "guerras irmandiñas"
+    },
+    {
+        tipo: "corta",
+        texto: "¿De qué continente llegó la peste negra a Europa?",
+        respuesta: "Asia"
+    },
+
+    // ====== TEST 7 – El Gótico, un arte urbano (15) ======
+    {
+        tipo: "multi",
+        texto: "¿En qué contexto nacieron las catedrales góticas?",
+        opciones: [
+            "En el mundo rural aislado",
+            "En las ciudades en expansión y en crecimiento económico",
+            "En los monasterios alejados de las ciudades"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál es el elemento arquitectónico típico del Gótico?",
+        opciones: [
+            "El arco de medio punto",
+            "El arco apuntado u ojival",
+            "El techo plano de madera"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué estructura permite elevar mucho la altura de las naves?",
+        opciones: [
+            "La bóveda de cañón románica",
+            "La bóveda de crucería",
+            "El techo adintelado"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué función tenían los arbotantes y los contrafuertes?",
+        opciones: [
+            "Sujetar los muros y desviar los empujes de las bóvedas",
+            "Decorar solo la fachada principal",
+            "Sujetar las campanas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué característica define el interior de las catedrales góticas?",
+        opciones: [
+            "Oscuridad y muros casi sin ventanas",
+            "Mucha luz gracias a grandes vidrieras",
+            "Techos de madera muy bajos"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué eran las vidrieras góticas?",
+        opciones: [
+            "Pinturas sobre tabla",
+            "Cristales de colores con escenas religiosas e históricas",
+            "Techos de cristal planos"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Dónde se situaban las esculturas más importantes en las catedrales góticas?",
+        opciones: [
+            "En las portadas y en los pórticos de entrada",
+            "Solo en el interior del altar",
+            "En los sótanos"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cómo eran las figuras de la escultura gótica en comparación con el Románico?",
+        opciones: [
+            "Más rígidas y geométricas",
+            "Más alargadas y expresivas",
+            "Completamente abstractas"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué temas predominaban en la pintura gótica?",
+        opciones: [
+            "Escenas religiosas y de la vida cotidiana",
+            "Solo paisajes sin personas",
+            "Escenas exclusivamente militares"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué relación tenían las catedrales góticas con la ciudad?",
+        opciones: [
+            "Eran el centro religioso y símbolo del orgullo ciudadano",
+            "Solo servían como almacenes",
+            "Eran fortalezas militares sin función religiosa"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del estilo artístico que sucedió al Románico en las ciudades.",
+        respuesta: "Gótico"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre del tipo de arco típico del arte gótico.",
+        respuesta: "arco ojival"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la estructura que sostiene las bóvedas desde el exterior.",
+        respuesta: "arbotante"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de las ventanas de colores con escenas religiosas.",
+        respuesta: "vidrieras"
+    },
+    {
+        tipo: "corta",
+        texto: "¿Cómo se llama el tipo de bóveda gótica formada por nervios cruzados?",
+        respuesta: "bóveda de crucería"
+    },
+
+    // ====== TEST 8 – Escultura y pintura góticas (15) ======
+    {
+        tipo: "multi",
+        texto: "¿Qué buscó la escultura gótica en comparación con el Románico?",
+        opciones: [
+            "Mayor rigidez y falta de movimiento",
+            "Más humanidad, movimiento y gestos naturales",
+            "Eliminar las figuras humanas y dejar solo decoración"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué rasgo de las vestiduras es típico de la escultura gótica?",
+        opciones: [
+            "Túnicas lisas sin pliegues",
+            "Pliegues muy esquemáticos y rectos",
+            "Pliegues más reales y trabajados"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué aportaba la policromía a las esculturas góticas?",
+        opciones: [
+            "Más realismo y viveza a las figuras",
+            "Las hacía invisibles desde lejos",
+            "Servía solo para marcar errores"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Cuál era la temática principal de la escultura gótica?",
+        opciones: [
+            "Escenas deportivas",
+            "Temas mayoritariamente religiosos",
+            "Paisajes sin personajes"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué tipo de escultura decoraba especialmente portadas y fachadas?",
+        opciones: [
+            "Portales con figuras en jambas y arquivoltas",
+            "Pequeñas figuras escondidas en sótanos",
+            "Esculturas solo en el interior de las casas"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Para qué servían las gárgolas en la arquitectura gótica?",
+        opciones: [
+            "Como simples adornos sin función",
+            "Como desagües para sacar el agua de lluvia",
+            "Como campanarios móviles"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué es un retablo gótico?",
+        opciones: [
+            "Una alfombra colgada en la pared",
+            "Una estructura de madera con relieves y pinturas, situada tras el altar",
+            "Un pequeño libro de oraciones"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "En la pintura gótica, ¿qué género ganó importancia entre nobles y burgueses?",
+        opciones: [
+            "El paisaje puro",
+            "El retrato",
+            "La naturaleza muerta"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué rasgo es típico de la pintura gótica?",
+        opciones: [
+            "Uso abundante de colores intensos y dorado",
+            "Ausencia total de color",
+            "Solo líneas en blanco y negro"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "¿Qué técnica pictórica se desarrolló en Flandes en el siglo XV?",
+        opciones: [
+            "La pintura al temple sobre yeso",
+            "La técnica del óleo",
+            "La fotografía en blanco y negro"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de las figuras fantásticas que servían como desagües.",
+        respuesta: "gárgolas"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la gran estructura de madera situada detrás del altar.",
+        respuesta: "retablo"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de las pequeñas pinturas decorativas en los libros.",
+        respuesta: "miniaturas"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de la técnica de pintura que usa colores mezclados con aceite.",
+        respuesta: "óleo"
+    },
+    {
+        tipo: "corta",
+        texto: "Escribe el nombre de un pintor gótico como el italiano mencionado en el tema.",
+        respuesta: "Giotto"
+    }
+];
+
+// -----------------------------
+// ORDEN ALEATORIO
+// -----------------------------
+let orden = [...preguntas.keys()];
+
+function barajar(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+barajar(orden);
+
+let indice = 0; // posición dentro de 'orden'
+let respuestasUsuario = new Array(preguntas.length).fill(null);
+
+function actualizarProgreso() {
+    const barra = document.getElementById("progress-bar");
+    const label = document.getElementById("progress-label");
+    const porcentaje = ((indice + 1) / preguntas.length) * 100;
+    barra.style.width = porcentaje + "%";
+    label.textContent = `Pregunta ${indice + 1} de ${preguntas.length}`;
+}
+
+// normalizar texto (quita mayúsculas y acentos)
+function normalizarTexto(str) {
+    return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function renderPregunta() {
+    const cont = document.getElementById("question-container");
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    actualizarProgreso();
+
+    let html = `
+        <div class="question-text">
+            ${q.texto}
+        </div>
+    `;
+
+    if (q.tipo === "multi") {
+        html += `<div class="options">`;
+        const respGuardada = respuestasUsuario[idxPregunta];
+        q.opciones.forEach((op, iOp) => {
+            const checked = respGuardada === iOp ? "checked" : "";
+            html += `
+                <label class="option">
+                    <input type="radio" name="resp" value="${iOp}" ${checked}>
+                    <div class="option-text">
+                        ${op}
+                    </div>
+                </label>
+            `;
+        });
+        html += `</div>`;
+    } else {
+        const valor = respuestasUsuario[idxPregunta] ?? "";
+        html += `
+            <input
+                id="short-answer"
+                class="short-answer"
+                type="text"
+                value="${valor}"
+                placeholder="Escribe tu respuesta"
+            >
+            <div class="hint">1–2 palabras son suficientes</div>
+        `;
+    }
+
+    html += `
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="anterior()" ${indice === 0 ? "disabled" : ""}>
+                ◀ Anterior
+            </button>
+            <button class="btn btn-primary" onclick="siguiente()">
+                ${indice === preguntas.length - 1 ? "Terminar test" : "Siguiente ▶"}
+            </button>
+        </div>
+    `;
+
+    cont.innerHTML = html;
+}
+
+function guardarRespuestaActual() {
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    if (q.tipo === "multi") {
+        const marcada = document.querySelector("input[name='resp']:checked");
+        if (!marcada) return false;
+        respuestasUsuario[idxPregunta] = parseInt(marcada.value);
+        return true;
+    } else {
+        const input = document.getElementById("short-answer");
+        if (!input) return false;
+        const valor = input.value.trim();
+        if (valor === "") return false;
+        respuestasUsuario[idxPregunta] = valor;
+        return true;
+    }
+}
+
+function siguiente() {
+    if (!guardarRespuestaActual()) {
+        return; // no avanza si no responde
+    }
+    indice++;
+    if (indice >= preguntas.length) {
+        mostrarResultados();
+    } else {
+        renderPregunta();
+    }
+}
+
+function anterior() {
+    if (indice === 0) return;
+    indice--;
+    renderPregunta();
+}
+
+function mostrarResultados() {
+    const testCard = document.getElementById("test-card");
+    const resultCard = document.getElementById("result-card");
+    const resultContent = document.getElementById("result-content");
+
+    testCard.classList.add("hidden");
+    resultCard.classList.remove("hidden");
+
+    let correctas = 0;
+    const fallos = [];
+
+    preguntas.forEach((q, idx) => {
+        const resp = respuestasUsuario[idx];
+        if (resp === null) {
+            fallos.push(q);
+            return;
+        }
+        if (q.tipo === "multi") {
+            if (resp === q.correcta) correctas++;
+            else fallos.push(q);
+        } else {
+            const esperado = normalizarTexto(q.respuesta);
+            const dado = normalizarTexto(String(resp));
+            if (dado === esperado) {
+                correctas++;
+            } else {
+                fallos.push(q);
+            }
+        }
+    });
+
+    const total = preguntas.length;
+    const errores = total - correctas;
+
+    let html = `
+        <h2>Resultados del test final</h2>
+        <div class="summary">
+            ✅ Aciertos: <strong>${correctas}</strong><br>
+            ❌ Errores: <strong>${errores}</strong><br>
+            📚 Total de preguntas: <strong>${total}</strong>
+        </div>
+    `;
+
+    if (fallos.length > 0) {
+        html += `<div class="summary" style="margin-top:10px;">
+            Preguntas que deberías repasar:
+        </div>
+        <ul class="list-fails">
+        `;
+        fallos.forEach(q => {
+            html += `
+                <li>
+                    ${q.texto}
+                </li>
+            `;
+        });
+        html += `</ul>`;
+    }
+
+    html += `
+        <div class="retry-row">
+            <button class="btn btn-primary" onclick="location.reload()">
+                🔁 Volver a hacer el test completo
+            </button>
+        </div>
+    `;
+
+    resultContent.innerHTML = html;
+}
+
+// Iniciar
+renderPregunta();
+</script>
+</body>
+</html>
